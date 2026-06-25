@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Cyber Ocean default colors (Navy + Teal) */
+  --color-bg-primary: #0a1128;
+  --color-bg-secondary: #001f3f;
+  --color-accent-primary: #00f2fe; /* Teal */
+  --color-accent-secondary: #4facfe; /* Blue */
+  --color-accent-tertiary: #ff7619; /* Orange */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-glass-bg: rgba(0, 31, 63, 0.3);
+  --color-glass-border: rgba(0, 242, 254, 0.15);
+  --color-glow: rgba(0, 242, 254, 0.25);
+}
+
+.theme-aurora-purple {
+  /* Aurora Purple (Purple + Blue) */
+  --color-bg-primary: #0f0826;
+  --color-bg-secondary: #1a0f3c;
+  --color-accent-primary: #bd00ff; /* Purple */
+  --color-accent-secondary: #00e0ff; /* Blue */
+  --color-accent-tertiary: #ff007a;
+  --color-glass-bg: rgba(26, 15, 60, 0.35);
+  --color-glass-border: rgba(189, 0, 255, 0.15);
+  --color-glow: rgba(189, 0, 255, 0.25);
+}
+
+.theme-sunset-tech {
+  /* Sunset Tech (Dark Charcoal + Orange) */
+  --color-bg-primary: #121212;
+  --color-bg-secondary: #1e1e1e;
+  --color-accent-primary: #ff7619; /* Orange */
+  --color-accent-secondary: #ffb800; /* Yellow */
+  --color-accent-tertiary: #9d4edd;
+  --color-glass-bg: rgba(30, 30, 30, 0.4);
+  --color-glass-border: rgba(255, 118, 25, 0.15);
+  --color-glow: rgba(255, 118, 25, 0.25);
+}
+
+@theme {
+  --color-cyber-bg-primary: var(--color-bg-primary);
+  --color-cyber-bg-secondary: var(--color-bg-secondary);
+  --color-cyber-accent: var(--color-accent-primary);
+  --color-cyber-accent-secondary: var(--color-accent-secondary);
+  --color-cyber-accent-tertiary: var(--color-accent-tertiary);
+  --color-cyber-text: var(--color-text-primary);
+  --color-cyber-text-muted: var(--color-text-secondary);
+  --color-cyber-glass: var(--color-glass-bg);
+  --color-cyber-border: var(--color-glass-border);
+  --color-cyber-glow: var(--color-glow);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base custom resets */
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-glass-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-primary);
+}
+
+/* Clean utility classes */
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom print media query for beautiful certificates */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  nav, footer, #cyber-canvas, button, #nav-logo, #developer-resume-btn, #nav-sound-mute-btn {
+    display: none !important;
+  }
+  .print\:border-slate-300 {
+    border: 2px solid #cbd5e1 !important;
+  }
+  .print\:text-black {
+    color: black !important;
+  }
+  .print\:bg-white {
+    background: white !important;
+  }
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+  .print\:m-0 {
+    margin: 0 !important;
+  }
+}

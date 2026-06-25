@@ -1,0 +1,6 @@
+{
+  "name": "VIGILIS",
+  "description": "Interactive cybersecurity awareness platform for students with real-time simulators, gamified quizzes, achievements, and custom completion certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
